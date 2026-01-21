@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Applications Workbook</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen bg-gray-100 overflow-x-hidden">
+
+    <!-- Mobile Menu Button -->
+    <button onclick="toggleSidebar()"
+        class="mobile-menu-btn fixed top-4 left-4 z-[60] bg-[#1e3a5f] text-white p-3 rounded-lg shadow-lg lg:hidden">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button>
+
+    <div class="flex flex-col lg:flex-row min-h-screen">
+
+        <!-- Sidebar -->
+        <aside id="sidebar"
+            class="sidebar fixed top-0 left-0 h-full w-[80vw] max-w-[320px] lg:relative lg:w-80 overflow-y-auto java-pattern z-50">
+            <div class="p-6 bg-white">
+
+                <!-- Logo/Icon -->
+                <div class="flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                        <svg class="w-10 h-10 text-[#f58025]" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149M8.276 15.933s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218M13.116 11.475c1.158 1.333-.304 2.533-.304 2.533s2.939-1.518 1.589-3.418c-1.261-1.772-2.228-2.652 3.007-5.688 0-.001-8.216 2.051-4.292 6.573M19.33 20.504s.679.559-.747.991c-2.712.822-11.288 1.069-13.669.033-.856-.373.75-.89 1.254-.998.527-.114.828-.093.828-.093-.953-.671-6.156 1.317-2.643 1.887 9.58 1.553 17.462-.7 14.977-1.82M9.292 13.21s-4.362 1.036-1.544 1.412c1.189.159 3.561.123 5.77-.062 1.806-.152 3.618-.477 3.618-.477s-.637.272-1.098.587c-4.429 1.165-12.986.623-10.522-.568 2.082-1.006 3.776-.892 3.776-.892M17.116 17.584c4.503-2.34 2.421-4.589.968-4.285-.355.074-.515.138-.515.138s.132-.207.385-.297c2.875-1.011 5.086 2.981-.928 4.562 0-.001.07-.062.09-.118M14.401 0s2.494 2.494-2.365 6.33c-3.896 3.077-.889 4.832 0 6.836-2.274-2.053-3.943-3.858-2.824-5.539 1.644-2.469 6.197-3.665 5.189-7.627M9.734 23.924c4.322.277 10.959-.153 11.116-2.198 0 0-.302.775-3.572 1.391-3.688.694-8.239.613-10.937.168 0-.001.553.457 3.393.639" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="text-x font-extrabold text-center text-blue-400 leading-tight mb-2 tracking-wide">
+                    COMPUTER<br>APPLICATIONS<br>WORKBOOK
+                </h1>
+                <div class="w-20 h-1 bg-[#000000] mx-auto rounded-full mb-4"></div>
+                <p class="text-center text-blue-600 text-sm mb-8">Java Programming Edition</p>
+
+                <!-- Decorative Java Coffee Cup -->
+                <div class="flex justify-center mb-12">
+                    <img src="assets/java-logo.png" alt="Java Logo"
+                        class="w-20 h-20 opacity-80 floating-code">
+                </div>
+
+                <!-- CLASS 9 Section -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-bold text-[#f58025] mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 bg-[#f58025] text-white rounded-lg flex items-center justify-center text-sm font-bold mr-3">9</span>
+                        CLASS 9
+                    </h2>
+                    <nav class="space-y-1">
+                        <a href="#" id="link-class9-1" onclick="loadPDF('class9', 1, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 1: Introduction to Java</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 2, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 2: Elementary Concepts</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 3, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 3: Values & Data Types</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 4, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 4: Operators in Java</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 5, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 5: Input in Java</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 6, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 6: Mathematical Library</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 7, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 7: Conditional Statements</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 8, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 8: Iterative Statements</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 9, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 9: Nested Loops</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class9', 10, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 10: Series Programs</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Divider -->
+                <div class="border-t border-white/20 my-6"></div>
+
+                <!-- CLASS 10 Section -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-bold text-[#f58025] mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 bg-[#f58025] text-white rounded-lg flex items-center justify-center text-sm font-bold mr-3">10</span>
+                        CLASS 10
+                    </h2>
+                    <nav class="space-y-1">
+                        <a href="#" id="link-class10-1" onclick="loadPDF('class10', 1, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 1: Revision of Class 9</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class10', 2, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 2: Class & Objects</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class10', 3, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 3: User Defined Methods</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class10', 4, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 4: Constructors</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class10', 5, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 5: Library Classes</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class10', 6, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 6: Encapsulation</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class10', 7, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 7: Arrays</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class10', 8, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Chapter 8: String Handling</span>
+                        </a>
+                        
+                    </nav>
+                </div>
+
+                <!-- Divider -->
+                <div class="border-t border-white/20 my-6"></div>
+
+                <!-- CLASS 11 Section -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-bold text-[#f58025] mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 bg-[#f58025] text-white rounded-lg flex items-center justify-center text-sm font-bold mr-3">📁</span>
+                        CLASS 11
+                    </h2>
+                    <nav class="space-y-1">
+                        <a href="#" id="link-class11-1" onclick="loadPDF('class11', 1, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Workbook Solution</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class11', 2, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Project Solution</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('class11', 3, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Lab Manual</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- CLASS Lab Manual Section -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-bold text-[#f58025] mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 bg-[#f58025] text-white rounded-lg flex items-center justify-center text-sm font-bold mr-3">📚</span>
+                        LAB MANUAL
+                    </h2>
+                    <nav class="space-y-1">
+                        <a href="#" id="link-labManual-1" onclick="loadPDF('labManual', 1, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Manual of Class 9</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('labManual', 2, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Manual of Class 10</span>
+                        </a>
+                        <a href="#" onclick="loadPDF('labManual', 3, this)"
+                            class="chapter-link block py-2.5 px-4 text-sm text-white/80 hover:text-white rounded-r-lg">
+                            <span class="text-[#f58025] font-semibold">Manual of Class 11</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-8 pt-6 border-t border-black text-center">
+                    <p class="text-blue-600 text-xs">© 2025 Computer Applications.<br> All rights reserved.</p>
+                    <p class="text-blue-600 text-xs mt-1">ICSE Curriculum</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content flex-1 w-full min-h-screen">
+
+            <!-- Header -->
+            <header class="bg-white shadow-sm border-b border-gray-200">
+                <div class="px-6 lg:px-12 py-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4 ml-0 lg:ml-12">
+                            <img src="assets/java.png" alt="Java"
+                                class="w-10 h-10">
+                            <div>
+                                <h2 class="text-xl font-bold text-[#1e3a5f]">Java Programming</h2>
+                                <p class="text-sm text-gray-500">RISHIKESH SAHANI</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="px-4 py-2 bg-[#f58025]/10 text-[#f58025] rounded-full text-sm font-medium">
+                                <a href="https://www.youtube.com/@discover108/playlists" target="_blank"
+                                    class="hover:underline">YouTube</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="p-6 lg:p-12">
+
+                <!-- Welcome Section (Default View) -->
+                <div id="welcome-section">
+                    <!-- Hero Banner -->
+                    <div
+                        class="bg-gradient-to-r from-[#1e3a5f] to-[#2d5a87] rounded-2xl p-8 lg:p-12 mb-8 text-white relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-64 h-64 opacity-10">
+                            <img src="assets/java-logo.png" alt="Java"
+                                class="w-full h-full floating-code">
+                        </div>
+                        <div class="relative z-10">
+                            <h1 class="text-3xl lg:text-4xl font-bold mb-4">Welcome to Computer Applications</h1>
+                            <p class="text-lg text-white/80 mb-6 max-w-2xl">
+                                Master Java programming with our comprehensive workbook designed for Class 9 and Class
+                                10 students. Select a chapter from the sidebar to begin your learning journey.
+                            </p>
+                            <!-- <div class="flex flex-wrap gap-4">
+                                <div class="flex items-center bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg">
+                                    <svg class="w-5 h-5 mr-2 text-[#f58025]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                    <span>20 Chapters</span>
+                                </div>
+                                <div class="flex items-center bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg">
+                                    <svg class="w-5 h-5 mr-2 text-[#f58025]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>ICSE Curriculum</span>
+                                </div>
+                                <div class="flex items-center bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg">
+                                    <svg class="w-5 h-5 mr-2 text-[#f58025]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>PDF Resources</span>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Access Cards -->
+                    <h3 class="text-xl font-bold text-[#1e3a5f] mb-6">Quick Access</h3>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+
+                        <!-- Class 9 Card -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                            <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-6 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-2xl font-bold">Class 9</h4>
+                                        <p class="text-white/80">Foundation of Java</p>
+                                    </div>
+                                    <div
+                                        class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center text-3xl font-bold">
+                                        9
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#1e3a5f] rounded-full mr-2"></span>Introduction to
+                                        Programming</li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#1e3a5f] rounded-full mr-2"></span>Data Types & Operators
+                                    </li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#1e3a5f] rounded-full mr-2"></span>Control Structures
+                                    </li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#1e3a5f] rounded-full mr-2"></span>Loops & Iterations
+                                    </li>
+                                </ul>
+                                <button onclick="loadPDF('class9', 1, document.getElementById('link-class9-1'))"
+                                    class="mt-4 w-full bg-[#1e3a5f] text-white py-3 rounded-lg font-medium hover:bg-[#2d5a87] transition">
+                                    Start Learning →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Class 10 Card -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                            <div class="bg-gradient-to-r from-[#f58025] to-[#e76f00] p-6 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-2xl font-bold">Class 10</h4>
+                                        <p class="text-white/80">Advanced Concepts</p>
+                                    </div>
+                                    <div
+                                        class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center text-3xl font-bold">
+                                        10
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#f58025] rounded-full mr-2"></span>Object-Oriented
+                                        Programming</li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#f58025] rounded-full mr-2"></span>Classes & Methods</li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#f58025] rounded-full mr-2"></span>Arrays & Strings</li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#f58025] rounded-full mr-2"></span>File Handling</li>
+                                </ul>
+                                <button onclick="loadPDF('class10', 1, document.getElementById('link-class10-1'))"
+                                    class="mt-4 w-full bg-[#f58025] text-white py-3 rounded-lg font-medium hover:bg-[#e76f00] transition">
+                                    Start Learning →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Class 11 Card -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                            <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-6 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-2xl font-bold">Class 11</h4>
+                                        <p class="text-white/80">Project Solutions</p>
+                                    </div>
+                                    <div
+                                        class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center text-3xl font-bold">
+                                        📁
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#1e3a5f] rounded-full mr-2"></span>Class 11 Workbook</li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#1e3a5f] rounded-full mr-2"></span>Class 11 Project</li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#1e3a5f] rounded-full mr-2"></span>Class 11 Manuals</li>
+                                    <!-- <li class="flex items-center"><span class="w-2 h-2 bg-[#f58025] rounded-full mr-2"></span>File Handling</li> -->
+                                </ul>
+                                <button onclick="loadPDF('class11', 1, document.getElementById('link-class11-1'))"
+                                    class="mt-4 w-full bg-[#1e3a5f] text-white py-3 rounded-lg font-medium hover:bg-[#2d5a87] transition">
+                                    Start Learning →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Lab Manual card -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                            <div class="bg-gradient-to-r from-[#f58025] to-[#e76f00] p-6 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-2xl font-bold">Lab Manuals</h4>
+                                        <p class="text-white/80">Class 9, 10 & 11</p>
+                                    </div>
+                                    <div
+                                        class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center text-3xl font-bold">
+                                        📚
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#f58025] rounded-full mr-2"></span>Manual of Class 9</li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#f58025] rounded-full mr-2"></span>Manual of Class 10
+                                    </li>
+                                    <li class="flex items-center"><span
+                                            class="w-2 h-2 bg-[#f58025] rounded-full mr-2"></span>Manual of Class 11
+                                    </li>
+                                    <!-- <li class="flex items-center"><span class="w-2 h-2 bg-[#1e3a5f] rounded-full mr-2"></span>File Handling</li> -->
+                                </ul>
+                                <button onclick="loadPDF('labManual', 1, document.getElementById('link-labManual-1'))"
+                                    class="mt-4 w-full bg-[#f58025] text-white py-3 rounded-lg font-medium hover:bg-[#e76f00] transition">
+                                    Start Learning →
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Features Section -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover">
+                            <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-[#1e3a5f] mb-2">Comprehensive Content</h4>
+                            <p class="text-gray-500 text-sm">Complete syllabus coverage with detailed explanations</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover">
+                            <div
+                                class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-7 h-7 text-[#f58025]" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-[#1e3a5f] mb-2">Practice Programs</h4>
+                            <p class="text-gray-500 text-sm">Hands-on coding exercises and solutions</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover">
+                            <div
+                                class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-[#1e3a5f] mb-2">Exam Ready</h4>
+                            <p class="text-gray-500 text-sm">Aligned with ICSE board examination pattern</p>
+                        </div>
+                    </div>
+
+                    <!-- Code Preview -->
+                    <div class="mt-8 bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="bg-[#1e1e1e] p-4 flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span class="text-gray-400 text-sm ml-4">HelloWorld.java</span>
+                        </div>
+                        <div class="code-block p-6 text-sm overflow-x-auto">
+                            <pre class="text-gray-300"><code><span class="text-purple-400">public class</span> <span class="text-yellow-300">HelloWorld</span> {
+    <span class="text-purple-400">public static void</span> <span class="text-blue-400">main</span>(<span class="text-yellow-300">String</span>[] args) {
+        <span class="text-gray-500">// Your first Java program</span>
+        System.out.<span class="text-blue-400">println</span>(<span class="text-green-400">"Hello, World!"</span>);
+        System.out.<span class="text-blue-400">println</span>(<span class="text-green-400">"Welcome to Java Programming!"</span>);
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Viewer Section (Hidden by Default) -->
+                <div id="pdf-section" class="hidden">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden pdf-viewer">
+                        <div class="bg-[#1e3a5f] text-white p-4 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-[#f58025]" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                                <span id="pdf-title" class="font-semibold">Chapter Title</span>
+                            </div>
+                            <button onclick="showWelcome()"
+                                class="flex items-center space-x-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                                <span>Close</span>
+                            </button>
+                        </div>
+                        <div class="p-8 text-center bg-gray-50" id="pdf-container">
+                            <div class="max-w-md mx-auto">
+                                <img src="assets/pdf.png" alt="PDF"
+                                    class="w-24 h-24 mx-auto mb-6 opacity-50">
+                                <h3 class="text-xl font-bold text-[#1e3a5f] mb-2" id="pdf-chapter-name">Chapter Name
+                                </h3>
+                                <p class="text-gray-500 mb-6">Click the button below to download or view the PDF file
+                                </p>
+                                <a id="pdf-link" href="#" target="_blank"
+                                    class="inline-flex items-center space-x-2 bg-[#f58025] text-white px-6 py-3 rounded-lg font-medium hover:bg-[#e76f00] transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                    </svg>
+                                    <span>Download PDF</span>
+                                </a>
+                                <p class="text-xs text-gray-400 mt-4">Note: Add your PDF files to complete the workbook
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
